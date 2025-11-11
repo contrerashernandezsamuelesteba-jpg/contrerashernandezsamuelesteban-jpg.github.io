@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poemas para ti, amor 💞</title>
+  <link rel="stylesheet" href="visual.css">
+</head>
+<body>
+  <!-- Pantalla inicial -->
+  <div id="welcome-screen">
+    <h1>💞 Te amo mucho princesa 💞</h1>
+    <p>Lo hice para ti... cada palabra viene de lo que siento 💭</p>
+    <button id="enter-btn">Ver mi amor por ti 💌</button>
+  </div>
+
+  <!-- Contenido principal -->
+  <div id="main-content" style="display: none;">
+    <header>
+      <h1>💖 Poemas para ti, amor 💖</h1>
+    </header>
+    <main>
+      <div class="poems"></div>
+      <button id="new-poem">💘 Generar nuevo poema 💘</button>
+      <button id="songs-btn">🎵 Canciones que te dedico 🎵</button>
+      <div id="songs-section" style="display: none;">
+        <h2>🎶 Canciones que te dedico con mi alma hermosa 🎶</h2>
+        <ul class="song-list">
+          <li><a href="https://www.youtube.com/watch?v=6rzbBs731L8&list=PLAL8f29e3SOZl_ZGikUeD9cYOOVABbD8A&index=2" target="_blank">Canción 1 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=KA5Mi-136Ns&list=PLAL8f29e3SOZl_ZGikUeD9cYOOVABbD8A&index=4" target="_blank">Canción 2 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=sPStjGfwC9k&list=RDsPStjGfwC9k&start_radio=1" target="_blank">Canción 3 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=wptHm5hn-to&list=RDwptHm5hn-to&start_radio=1" target="_blank">Canción 4 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=YrRs1a7FhsQ&list=RDYrRs1a7FhsQ&start_radio=1" target="_blank">Canción 5 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=Z6p9enBt1ds&list=RDZ6p9enBt1ds&start_radio=1" target="_blank">Canción 6 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=yTKHwdWARVM&list=RDyTKHwdWARVM&start_radio=1" target="_blank">Canción 7 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=FESZ6RtoQjE&list=RDFESZ6RtoQjE&start_radio=1" target="_blank">Canción 8 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=eaHH99YmY8U&list=RDeaHH99YmY8U&start_radio=1" target="_blank">Canción 9 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=grCGmOsvQlQ&list=RDgrCGmOsvQlQ&start_radio=1" target="_blank">Canción 10 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=S7Co8YYR88E&list=OLAK5uy_kjjOJQscbi9JYHBuxFr9Mt08nq3o1QW7k&index=5" target="_blank">Canción 11 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=IiHZ3XHvDx8&list=RDIiHZ3XHvDx8&start_radio=1" target="_blank">Canción 12 💗</a></li>
+          <li><a href="https://www.youtube.com/watch?v=33SrLCZAAHY&list=RD33SrLCZAAHY&start_radio=1" target="_blank">Canción 13 💗</a></li>
+        </ul>
+        <div class="photo-space">
+  <p>💖 aca esta lo mas hermoso para mi 💖</p>
+  <div class="photo-box">
+    <img src="imagen.png.png" alt="Nuestra foto" style="width:100%; height:100%; object-fit:cover; border-radius:15px;">
+  </div>
+</div>
+
+  <script>
+    const subjects = ["Tus labios","Tu mirada","Tu sonrisa","Tu voz","Tus manos","Tu forma de mirarme","Esa piel tuya","Tú","Tu forma de ser","Tu presencia"];
+    const verbs = ["me queman por dentro","me hipnotizan","me hacen perder la razón","me invitan a pecar","me dejan sin aire","me derriten","me hacen soñar despierto","me provocan","me atrapan","me desarman"];
+    const objects = ["cada noche","cuando pienso en ti","cuando cierras los ojos","desde que te vi","cuando sonríes","cuando me hablas","cuando imagino tus besos","cuando estás cerca","cuando te alejas","en mis pensamientos"];
+    const extras = ["y me pierdo en deseos.","como si tu boca fuera mi destino.","y no hay calma, solo fuego.","porque contigo todo se siente más intenso.","y quisiera perderme en ti.","sin miedo, sin pausas.","como si un beso tuyo pudiera encender mi alma.","y no quiero que acabe nunca.","porque tú eres mi pensamiento más dulce y peligroso.","y me haces desear más que solo mirarte."];
+
+    function getRandom(arr){return arr[Math.floor(Math.random()*arr.length)];}
+    function generatePoem(){
+      const poem = `${getRandom(subjects)} ${getRandom(verbs)} ${getRandom(objects)} ${getRandom(extras)}`;
+      const poemsDiv = document.querySelector('.poems');
+      const p = document.createElement('p');
+      p.className = 'poem';
+      p.textContent = poem;
+      poemsDiv.prepend(p);
+    }
+
+    document.getElementById("enter-btn").addEventListener("click",()=>{
+      document.getElementById("welcome-screen").style.display="none";
+      document.getElementById("main-content").style.display="block";
+      for(let i=0;i<10;i++) generatePoem();
+    });
+
+    document.getElementById("new-poem").addEventListener("click",generatePoem);
+
+    document.getElementById("songs-btn").addEventListener("click",()=>{
+      const section=document.getElementById("songs-section");
+      section.style.display = section.style.display==="none"?"block":"none";
+    });
+  </script>
+</body>
+</html>
